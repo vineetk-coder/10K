@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-secondary-bg: #0A0A0C;
+  --color-accent-blue: #0050FF;
+  --color-accent-cyan: #00D6FF;
+  --color-foreground: #ffffff;
+
+  --font-sans: "Inter", "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+}
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --accent-primary: #0050FF;
+  --accent-secondary: #00D6FF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass {
+    background: rgba(5, 5, 5, 0.75);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 80, 255, 0.3);
+  }
+
+  .text-gradient-premium {
+    background: linear-gradient(180deg, #ffffff 60%, #00D6FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-radial-gradient {
+    background: radial-gradient(circle at center, #050815 0%, #050505 100%);
+  }
+
+  .accent-gradient {
+    background: linear-gradient(135deg, #0050FF 0%, #00D6FF 100%);
+  }
+
+  .accent-border-gradient {
+    border: 1px solid transparent;
+    background: linear-gradient(#050505, #050505) padding-box,
+      linear-gradient(135deg, #0050FF 0%, #00D6FF 100%) border-box;
+  }
+
+  .btn-primary {
+    @apply accent-gradient text-white rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,80,255,0.4)] active:scale-95;
+  }
+}
+
+/* Hide scrollbar but keep functionality */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
