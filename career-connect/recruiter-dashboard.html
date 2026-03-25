@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recruiter Dashboard — Post jobs, manage applicants on CareerConnect.">
+  <title>Recruiter Dashboard — CareerConnect</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="recruiter-dashboard">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><i class="fas fa-rocket"></i> CareerConnect</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-auth">
+        <a href="recruiter-dashboard.html" class="btn btn-sm btn-primary"><i class="fas fa-user"></i> Dashboard</a>
+        <button class="btn btn-sm btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+      <div class="mobile-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <div class="container">
+      <!-- Stats -->
+      <div class="stats-grid fade-in">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--primary-50);color:var(--primary)"><i class="fas fa-briefcase"></i></div>
+          <div class="stat-info"><h3 id="postedCount">0</h3><p>Jobs Posted</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--success-light);color:var(--success)"><i class="fas fa-users"></i></div>
+          <div class="stat-info"><h3 id="applicantCount">0</h3><p>Total Applicants</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--warning-light);color:var(--warning)"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><h3 id="activeCount">0</h3><p>Active Listings</p></div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Sidebar -->
+        <aside class="sidebar fade-in">
+          <div class="sidebar-profile">
+            <div class="avatar" id="rdInitials">RC</div>
+            <h4 id="rdName">Recruiter Name</h4>
+            <p style="font-size:.85rem;color:var(--gray-500)" id="rdEmail">email@company.com</p>
+            <p style="font-size:.82rem;color:var(--gray-400);margin-top:4px" id="rdCompany">Company</p>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" class="active" data-tab="section-posted"><i class="fas fa-briefcase"></i> My Listings</a>
+            <a href="#" data-tab="section-applicants"><i class="fas fa-users"></i> Applicants</a>
+            <a href="#" data-tab="section-post"><i class="fas fa-plus-circle"></i> Post New Job</a>
+          </nav>
+        </aside>
+
+        <!-- Content -->
+        <div class="dashboard-content">
+          <!-- Posted Jobs -->
+          <div class="dash-section" id="section-posted">
+            <div class="dash-card fade-in">
+              <div class="dash-card-header">
+                <h3><i class="fas fa-briefcase" style="color:var(--primary);margin-right:8px"></i> My Job Listings</h3>
+                <a href="#" class="btn btn-sm btn-primary" onclick="document.querySelector('[data-tab=section-post]').click()"><i class="fas fa-plus"></i> Post New</a>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr><th>Title</th><th>Type</th><th>Posted</th><th>Applicants</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="postedJobsBody">
+                    <tr><td colspan="5" style="text-align:center;padding:30px;color:var(--gray-400)">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Applicants -->
+          <div class="dash-section" id="section-applicants" style="display:none">
+            <div class="dash-card fade-in">
+              <div class="dash-card-header">
+                <h3><i class="fas fa-users" style="color:var(--primary);margin-right:8px"></i> Applicants</h3>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr><th>Name</th><th>Applied For</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+                  </thead>
+                  <tbody id="applicantsBody">
+                    <tr><td colspan="5" style="text-align:center;padding:30px;color:var(--gray-400)">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post New Job -->
+          <div class="dash-section" id="section-post" style="display:none">
+            <div class="dash-card fade-in">
+              <div class="dash-card-header">
+                <h3><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:8px"></i> Post a New Job</h3>
+              </div>
+              <form id="postJobForm">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                  <div class="form-group">
+                    <label for="pjTitle">Job Title *</label>
+                    <input type="text" id="pjTitle" class="form-control" placeholder="e.g. Frontend Developer" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="pjCategory">Category *</label>
+                    <select id="pjCategory" class="form-control" required>
+                      <option value="">Select Category</option>
+                      <option>Engineering</option>
+                      <option>Data Science</option>
+                      <option>Design</option>
+                      <option>Marketing</option>
+                      <option>Product</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                  <div class="form-group">
+                    <label for="pjLocation">Location *</label>
+                    <select id="pjLocation" class="form-control" required>
+                      <option value="">Select Location</option>
+                      <option>Bangalore</option>
+                      <option>Mumbai</option>
+                      <option>Delhi</option>
+                      <option>Hyderabad</option>
+                      <option>Pune</option>
+                      <option>Chennai</option>
+                      <option>Noida</option>
+                      <option>Remote</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="pjType">Job Type *</label>
+                    <select id="pjType" class="form-control" required>
+                      <option>Full-time</option>
+                      <option>Internship</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+                  <div class="form-group">
+                    <label for="pjMode">Work Mode</label>
+                    <select id="pjMode" class="form-control">
+                      <option>Remote</option>
+                      <option>On-site</option>
+                      <option>Hybrid</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="pjSalary">Salary / Stipend</label>
+                    <input type="text" id="pjSalary" class="form-control" placeholder="e.g. ₹20,000/mo">
+                  </div>
+                  <div class="form-group">
+                    <label for="pjExperience">Experience</label>
+                    <input type="text" id="pjExperience" class="form-control" placeholder="e.g. 0-1 years">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="pjDeadline">Application Deadline</label>
+                  <input type="date" id="pjDeadline" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label for="pjDescription">Job Description *</label>
+                  <textarea id="pjDescription" class="form-control" rows="4" placeholder="Describe the role, responsibilities, and what you're looking for..." required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="pjRequirements">Requirements (one per line)</label>
+                  <textarea id="pjRequirements" class="form-control" rows="4" placeholder="Strong JavaScript skills&#10;Experience with React&#10;Good communication"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="pjResponsibilities">Responsibilities (one per line)</label>
+                  <textarea id="pjResponsibilities" class="form-control" rows="4" placeholder="Develop new features&#10;Collaborate with design team&#10;Write unit tests"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="pjSkills">Required Skills (comma separated)</label>
+                  <input type="text" id="pjSkills" class="form-control" placeholder="React, JavaScript, CSS, Git">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> Post Job</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

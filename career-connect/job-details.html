@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View job details and apply on CareerConnect.">
+  <title>Job Details — CareerConnect</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="job-details">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><i class="fas fa-rocket"></i> CareerConnect</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html" class="active">Jobs</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-sm btn-secondary">Login</a>
+        <a href="login.html" class="btn btn-sm btn-primary">Sign Up</a>
+      </div>
+      <div class="mobile-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Job Details -->
+  <section class="job-details-page">
+    <div class="container">
+      <a href="jobs.html" style="display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:500;margin-bottom:24px;font-size:.9rem"><i class="fas fa-arrow-left"></i> Back to Jobs</a>
+
+      <div class="job-details-header fade-in">
+        <div class="company-logo-lg" id="jdLogo"><i class="fas fa-building"></i></div>
+        <div class="job-title-info">
+          <h1 id="jdTitle">Loading...</h1>
+          <p style="color:var(--gray-500);font-size:1.05rem" id="jdCompany"></p>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap" id="jdSkills"></div>
+        </div>
+      </div>
+
+      <div class="job-details-grid">
+        <!-- Left: Description -->
+        <div class="job-description-body fade-in">
+          <div class="dash-card">
+            <h3 style="margin-top:0"><i class="fas fa-info-circle" style="color:var(--primary);margin-right:8px"></i> About This Role</h3>
+            <p id="jdDesc"></p>
+
+            <h3><i class="fas fa-list-check" style="color:var(--primary);margin-right:8px"></i> Requirements</h3>
+            <ul id="jdRequirements"></ul>
+
+            <h3><i class="fas fa-tasks" style="color:var(--primary);margin-right:8px"></i> Responsibilities</h3>
+            <ul id="jdResponsibilities"></ul>
+          </div>
+
+          <!-- Similar Jobs -->
+          <div style="margin-top:40px">
+            <h3 style="margin-bottom:20px"><i class="fas fa-briefcase" style="color:var(--primary);margin-right:8px"></i> Similar Opportunities</h3>
+            <div id="similarJobs" class="jobs-grid"></div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div>
+          <div class="job-sidebar-card fade-in">
+            <button class="btn btn-primary btn-lg" id="applyBtn" style="width:100%;margin-bottom:20px">
+              <i class="fas fa-paper-plane"></i> Apply Now
+            </button>
+            <div class="job-overview-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div><div class="overview-label">Location</div><div class="overview-value" id="jdLocation"></div></div>
+            </div>
+            <div class="job-overview-item">
+              <i class="fas fa-briefcase"></i>
+              <div><div class="overview-label">Job Type</div><div class="overview-value" id="jdType"></div></div>
+            </div>
+            <div class="job-overview-item">
+              <i class="fas fa-laptop-house"></i>
+              <div><div class="overview-label">Work Mode</div><div class="overview-value" id="jdMode"></div></div>
+            </div>
+            <div class="job-overview-item">
+              <i class="fas fa-money-bill-wave"></i>
+              <div><div class="overview-label">Salary</div><div class="overview-value" id="jdSalary"></div></div>
+            </div>
+            <div class="job-overview-item">
+              <i class="fas fa-chart-line"></i>
+              <div><div class="overview-label">Experience</div><div class="overview-value" id="jdExperience"></div></div>
+            </div>
+            <div class="job-overview-item">
+              <i class="fas fa-calendar-alt"></i>
+              <div><div class="overview-label">Deadline</div><div class="overview-value" id="jdDeadline"></div></div>
+            </div>
+            <div class="job-overview-item">
+              <i class="fas fa-clock"></i>
+              <div><div class="overview-label">Posted</div><div class="overview-value" id="jdPosted"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apply Modal -->
+  <div class="modal-overlay" id="applyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Apply for <span id="applyJobTitle"></span></h3>
+        <button class="modal-close" id="closeApplyModal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="applicationForm">
+        <div class="form-group">
+          <label for="coverLetter">Cover Letter</label>
+          <textarea id="coverLetter" class="form-control" placeholder="Tell the recruiter why you're a great fit for this role..." rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Resume</label>
+          <div class="file-upload" id="applyResumeUpload" onclick="document.getElementById('applyResumeInput').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Click to upload your resume (PDF, DOC)</p>
+            <input type="file" id="applyResumeInput" accept=".pdf,.doc,.docx">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

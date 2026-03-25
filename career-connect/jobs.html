@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse and filter internships and job openings on CareerConnect.">
+  <title>Job Listings — CareerConnect</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="jobs">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><i class="fas fa-rocket"></i> CareerConnect</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html" class="active">Jobs</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-auth">
+        <a href="login.html" class="btn btn-sm btn-secondary">Login</a>
+        <a href="login.html" class="btn btn-sm btn-primary">Sign Up</a>
+      </div>
+      <div class="mobile-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section style="padding:100px 0 30px;background:linear-gradient(135deg,var(--primary-50),var(--white))">
+    <div class="container">
+      <h1 style="font-size:2.2rem;margin-bottom:8px">Browse Opportunities</h1>
+      <p style="color:var(--gray-500)">Showing <strong id="jobCount">0</strong> jobs & internships</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="listing-layout" style="padding-top:30px">
+
+      <!-- Filters -->
+      <aside class="filter-sidebar fade-in">
+        <h3><i class="fas fa-filter"></i> Filters</h3>
+
+        <div class="filter-group">
+          <label>Search</label>
+          <input type="text" id="jobSearchInput" class="form-control" placeholder="Search job title, skill...">
+        </div>
+
+        <div class="filter-group">
+          <label>Location</label>
+          <select id="locationFilter" class="form-control">
+            <option value="">All Locations</option>
+            <option>Bangalore</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Hyderabad</option>
+            <option>Pune</option>
+            <option>Chennai</option>
+            <option>Noida</option>
+            <option>Remote</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Job Type</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="jobType" value="Full-time"> Full-time</label>
+            <label><input type="checkbox" name="jobType" value="Internship"> Internship</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Work Mode</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="jobMode" value="Remote"> Remote</label>
+            <label><input type="checkbox" name="jobMode" value="On-site"> On-site</label>
+            <label><input type="checkbox" name="jobMode" value="Hybrid"> Hybrid</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Category</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="jobCategory" value="Engineering"> Engineering</label>
+            <label><input type="checkbox" name="jobCategory" value="Data Science"> Data Science</label>
+            <label><input type="checkbox" name="jobCategory" value="Design"> Design</label>
+            <label><input type="checkbox" name="jobCategory" value="Marketing"> Marketing</label>
+            <label><input type="checkbox" name="jobCategory" value="Product"> Product</label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%" onclick="document.querySelectorAll('.filter-sidebar input[type=checkbox]').forEach(c=>c.checked=false);document.getElementById('jobSearchInput').value='';document.getElementById('locationFilter').value='';initJobSearch();">
+          <i class="fas fa-redo"></i> Reset Filters
+        </button>
+      </aside>
+
+      <!-- Job Results -->
+      <div>
+        <div id="jobResults" class="jobs-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><i class="fas fa-rocket"></i> CareerConnect</a>
+          <p>Connecting talented students with leading companies.</p>
+        </div>
+        <div class="footer-col">
+          <h4>For Students</h4>
+          <a href="jobs.html">Browse Jobs</a>
+          <a href="login.html">Create Profile</a>
+        </div>
+        <div class="footer-col">
+          <h4>For Recruiters</h4>
+          <a href="login.html">Post a Job</a>
+          <a href="contact.html">Enterprise</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
